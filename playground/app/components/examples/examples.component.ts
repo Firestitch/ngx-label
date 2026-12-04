@@ -4,6 +4,7 @@ import { FsExampleModule } from '@firestitch/example';
 import { ExampleComponent } from '../example/example.component';
 import { ExampleStackedComponent } from '../example-stacked/example-stacked.component';
 import { ExampleHorizontalComponent } from '../example-horizontal/example-horizontal.component';
+import { ExampleLabelFieldsComponent } from '../example-label-fields/example-label-fields.component';
 
 
 @Component({
@@ -14,6 +15,7 @@ import { ExampleHorizontalComponent } from '../example-horizontal/example-horizo
       ExampleComponent,
       ExampleStackedComponent,
       ExampleHorizontalComponent,
+      ExampleLabelFieldsComponent,
     ]
 })
 export class ExamplesComponent {

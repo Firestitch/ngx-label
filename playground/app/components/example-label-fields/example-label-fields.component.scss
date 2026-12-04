@@ -1,0 +1,34 @@
+.controls {
+  margin-bottom: 20px;
+}
+
+.box-title {
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+// Shaped like fs-card: 20px on every side, 20px under the heading
+.box {
+  max-width: 900px;
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  // The padding tinted, so the space under the last field shows
+  background: #eef2ff;
+  box-sizing: border-box;
+
+  &.box-narrow {
+    max-width: 420px;
+  }
+
+  fs-label-field {
+    background: #fff;
+  }
+}
+
+.box-heading {
+  margin-bottom: 20px;
+  font-weight: 600;
+}

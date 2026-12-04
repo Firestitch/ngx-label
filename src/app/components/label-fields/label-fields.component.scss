@@ -1,0 +1,22 @@
+fs-label-fields {
+  // The space between fields, the same 24px a field holds under itself alone
+  --fs-label-fields-gap: 24px;
+  // The space between fields side by side in a row
+  --fs-label-fields-column-gap: 40px;
+
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--fs-label-fields-gap);
+
+  // The group gives the space between its fields, so none holds its own under it
+  > fs-label-field {
+    --fs-label-field-message-gap: 0px;
+  }
+
+  &.fs-label-fields-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: var(--fs-label-fields-column-gap);
+  }
+}

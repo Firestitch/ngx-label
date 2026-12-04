@@ -1,0 +1,59 @@
+<div class="fs-row.gap-md.wrap controls">
+  <mat-button-toggle-group
+      [value]="layout()"
+      (change)="layout.set($event.value)">
+    <mat-button-toggle value="row">Row</mat-button-toggle>
+    <mat-button-toggle value="column">Stacked</mat-button-toggle>
+  </mat-button-toggle-group>
+  <mat-button-toggle-group
+      [value]="hints()"
+      (change)="hints.set($event.value)">
+    <mat-button-toggle value="none">No hints</mat-button-toggle>
+    <mat-button-toggle value="some">Some hints</mat-button-toggle>
+    <mat-button-toggle value="last">Hint on the last</mat-button-toggle>
+  </mat-button-toggle-group>
+  <mat-button-toggle-group
+      [value]="width()"
+      (change)="width.set($event.value)">
+    <mat-button-toggle value="wide">Wide</mat-button-toggle>
+    <mat-button-toggle value="narrow">Narrow</mat-button-toggle>
+  </mat-button-toggle-group>
+</div>
+
+<ng-template #fieldList>
+  @for (field of fields(); track field.label) {
+    <fs-label-field>
+      <fs-label>{{ field.label }}</fs-label>
+      {{ field.value }}
+      @if (field.hint) {
+        <fs-label-message>{{ field.hint }}</fs-label-message>
+      }
+    </fs-label-field>
+  }
+</ng-template>
+
+<div class="box-title">Today: each field holds 24px under itself</div>
+<div
+    class="box"
+    [class.box-narrow]="width() === 'narrow'">
+  <div class="box-heading">Campaign</div>
+  @if (layout() === 'row') {
+    <div class="fs-row.column-gap-lg.align-start.wrap">
+      <ng-container [ngTemplateOutlet]="fieldList"></ng-container>
+    </div>
+  } @else {
+    <div>
+      <ng-container [ngTemplateOutlet]="fieldList"></ng-container>
+    </div>
+  }
+</div>
+
+<div class="box-title">With fs-label-fields: the space goes between the fields</div>
+<div
+    class="box"
+    [class.box-narrow]="width() === 'narrow'">
+  <div class="box-heading">Campaign</div>
+  <fs-label-fields [layout]="layout()">
+    <ng-container [ngTemplateOutlet]="fieldList"></ng-container>
+  </fs-label-fields>
+</div>
