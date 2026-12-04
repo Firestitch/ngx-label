@@ -1,12 +1,25 @@
+// The label's type is read from --fs-label-* variables an app sets once, on
+// :root, so a label looks the same in a card, a dialog or a form. They are only
+// read here, never declared, so a value on :root reaches every label; each
+// falls back to what the label rendered before they existed.
 fs-label {
   -webkit-transform-origin: 0 0;
   transform-origin: 0 0;
   transition: none;
   display: flex;
-  // Was a flat rgba(0,0,0,.54) — black at 54%, which is invisible on a dark
-  // ground. light-dark() picks off the `color-scheme` the host app declares, so
-  // the label is legible in both worlds with no input, class or media query.
-  color: var(--fs-color-text-muted, rgba(0, 0, 0, 0.54));
-  font-size: 75%;
+  // The muted ink of the host's color scheme, so the label reads on a dark
+  // ground as well as a light one
+  color: var(--fs-label-color, var(--fs-color-text-muted, rgba(0, 0, 0, 0.54)));
+  font-size: var(--fs-label-font-size, 75%);
   min-height: 12px;
+}
+
+// Weight, tracking, line height and case were never set on the label: it took
+// them from around it, and still does when no variable is set. :where() keeps
+// these at no specificity, so an app's own fs-label rule still wins as it did.
+:where(fs-label) {
+  font-weight: var(--fs-label-font-weight, inherit);
+  letter-spacing: var(--fs-label-letter-spacing, inherit);
+  line-height: var(--fs-label-line-height, inherit);
+  text-transform: var(--fs-label-text-transform, inherit);
 }
